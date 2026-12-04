@@ -87,7 +87,7 @@
     $('#glass-preview-env')?.remove();
     header.insertAdjacentHTML('beforeend', `<section class="display-options" aria-label="模拟器显示">
       <select id="display-orientation" aria-label="显示方向"><option value="portrait">600 × 800 竖屏</option><option value="landscape">800 × 600 横屏</option></select>
-      <select id="display-background" aria-label="环境背景"><option value="black">暮光光学 (默认)</option><option value="street">实拍三维街景</option><option value="camera">实时摄像头</option></select>
+      <select id="display-background" aria-label="环境背景"><option value="black">黑色</option><option value="street">实拍三维街景</option><option value="camera">实时摄像头</option></select>
       </section>`);
     $('.os-stage')?.insertAdjacentHTML('afterbegin', `
       <p id="display-environment-status" role="status" hidden></p>

@@ -31,13 +31,17 @@ Beeper-Style/
 │       ├── styleSpecs.js             # 全部 7 套风格的完整结构化参数与可复制 Prompt 提示词规则
 │       └── liveData.js               # 实时 API 注入（自动兼容独立离线静态演示数据）
 ├── lego-os-style-01/                 # Lego OS 实机 Style 01 空间与系统改造全量源码
-│   ├── os-style-01.css               # 全局零黑底光学令牌、统一磨砂玻璃、控制中心/弹窗/焦点规范
+│   ├── os-style-01.css               # 全局光学令牌（非实景纯黑波导画布 + 发光磨砂卡）、控制中心/弹窗/XR 应用列表样式
+│   ├── os-app-launcher.js            # Google Android XR (Glimmer) 风格应用列表（800×600 两行 / 600×800 三列）
 │   ├── os-widget-board.css           # Style 01 看板样式（Diana 天幕 + Algirdas 白框日轨 + Missing U 媒体卡）
 │   ├── os-weather.css                # Style 01 天气独立窗口样式
-│   ├── os-weather.js                 # Style 01 天气独立窗口渲染逻辑
+│   ├── os-weather.js                 # Style 01 天气独立窗口（默认直达城市主视图）
 │   ├── service-surfaces.js           # Style 01 全看板服务组件渲染器
 │   ├── graphics.js                   # 1.5px 线性光学图标、天体轨道 SVG 与音频波形生成器
-│   └── lego-home.js                  # Home 屏 Style 01 天幕迷你天气胶囊
+│   ├── lego-home.js                  # Home 屏 Style 01 天幕迷你天气胶囊
+│   ├── os-device.js                  # 焦点导航与天气城市焦点复位
+│   ├── os-interaction-v2.js          # 空间交互与天气默认城市路由保障
+│   └── os-display-modes.js           # 黑色波导 / 实拍三维街景 / 实时摄像头环境切换
 └── docs/
     ├── LEGO_OS_STYLE_01_SYSTEM_SPEC.md   # Lego OS Style 01 完整空间与系统规范文档
     ├── DESIGN_PROMPT_RULES.md            # 全部 7 套风格的可复制 AI / UI 设计提示词规则与圆角矩阵

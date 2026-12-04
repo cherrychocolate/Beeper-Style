@@ -100,13 +100,14 @@
       ? `<div class="s1-glass-card s1-chart-pad">${G.sparkline(items.map(x => x.temp), {width: 500, height: 100, activeIndex: 0})}</div>`
       : '';
     const content = hourly ? hourlyRowsHtml(weather) : dailyRowsHtml(weather, 7);
+    const cityLabel = weather.location?.name || '城市';
     return `<section class="weather-app weather-forecast" tabindex="0" data-focus-scroll="weather-${hourly ? 'hourly' : 'daily'}" data-focus-default aria-label="${title}">
       <header class="w-topbar">
         <div>
-          <small class="w-sub-kicker">${esc(weather.location?.name || '天气')} · ${hourly ? 'HOURLY' : '7-DAY'}</small>
+          <small class="w-sub-kicker">${esc(cityLabel)} · ${hourly ? 'HOURLY' : '7-DAY'}</small>
           <h1>${title}</h1>
         </div>
-        <button data-action="route" data-arg="today" class="w-pill-btn">概览</button>
+        <button data-action="route" data-arg="today" class="w-pill-btn">‹ ${esc(cityLabel)}</button>
       </header>
       ${chartBlock}
       <div class="s1-glass-card">
@@ -206,8 +207,10 @@
 
     return `<section class="weather-app weather-summary" data-weather-mood="${mood}">
       <header class="w-topbar">
-        <div class="w-top-actions" style="margin-left:auto">
-          <button class="w-pill-btn" data-weather-city="${esc(osActive)}" aria-label="切换城市">切换城市</button>
+        <button class="w-pill-btn w-city-btn" data-weather-city="${esc(osActive)}" data-focus-default aria-label="切换城市，当前 ${city}">
+          <span class="w-city-dot" aria-hidden="true"></span>${city} <span aria-hidden="true">▾</span>
+        </button>
+        <div class="w-top-actions">
           <button class="w-pill-btn is-icon" data-action="refresh" aria-label="刷新天气" ${refreshing ? 'disabled' : ''}>↻</button>
         </div>
       </header>
@@ -246,7 +249,7 @@
       </div>
 
       <!-- Luminous Frosted Hourly Trend -->
-      <button class="s1-glass-card s1-interactive" data-action="route" data-arg="weather-hourly" data-focus-default aria-label="查看 24 小时预报">
+      <button class="s1-glass-card s1-interactive" data-action="route" data-arg="weather-hourly" aria-label="查看 24 小时预报">
         <div class="s1-card-head">
           <span>逐小时预报</span>
           <span class="s1-more">24 小时 ›</span>
