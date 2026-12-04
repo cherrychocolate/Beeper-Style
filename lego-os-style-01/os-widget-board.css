@@ -4,7 +4,7 @@
   --board-radius: 32px;
   --board-height: 214px;
   margin: 0;
-  padding: 0 2px 34px;
+  padding: 4px 8px 36px;
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
@@ -65,7 +65,11 @@
   align-items: stretch;
 }
 .os-frame .lego-widget-board .board-row.is-wide { grid-template-columns: minmax(0, 1fr); }
-.os-frame .lego-widget-board .board-row:not(.is-wide) .board-slot:only-child { grid-column: 1 / -1; }
+.os-frame .lego-widget-board .board-row.is-bento-1-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.os-frame .lego-widget-board .board-row.is-bento-2-1 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.os-frame .lego-widget-board .board-row.is-triple { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.os-frame .lego-widget-board .board-row.is-wide-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.os-frame .lego-widget-board .board-row:not(.is-wide, .is-triple, .is-bento-1-2, .is-bento-2-1) .board-slot:only-child { grid-column: 1 / -1; }
 .os-frame .lego-widget-board .board-slot { min-width: 0; display: grid; }
 
 /* Base Style 01 Neutral Optical Glass Card — ZERO dark navy, ZERO corner blur blobs */
@@ -181,7 +185,10 @@
 .os-frame .os-display .lego-widget-board .s1-orbital-box {
   position: relative;
   overflow: hidden;
+  flex: 1;
+  height: 100%;
   min-height: 152px;
+  box-sizing: border-box;
   border-radius: 26px;
   padding: 16px 20px 14px;
   display: flex;
@@ -463,7 +470,55 @@
 
 .os-frame .os-display .lego-widget-board .board-task-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #ffffff; }
 .os-frame .os-display .lego-widget-board .board-empty { padding: 20px; border-radius: 28px; background: rgba(255,255,255,0.22); font-size: 18px; }
-body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board { --board-height: 182px; --board-gap: 12px; }
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board {
+  --board-height: 206px;
+  --board-gap: 14px;
+  --board-radius: 28px;
+  padding: 2px 10px 32px;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .board-head {
+  min-height: 40px;
+  padding: 0 2px 10px;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .board-head h1 {
+  font-size: 24px !important;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .board-head button {
+  min-height: 36px;
+  font-size: 14.5px !important;
+  padding: 0 12px !important;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .is-wide-pair .board-slot > * {
+  height: auto;
+  block-size: auto;
+  min-height: 214px;
+  min-block-size: 214px;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .widget-temp {
+  font-size: 56px !important;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .s1-orbital-box {
+  border-radius: 22px;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .wb-f-row {
+  grid-template-columns: 38px 20px 30px 30px minmax(48px, 1fr) 32px;
+  gap: 6px;
+  padding: 5.5px 2px;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .wb-f-day {
+  font-size: 13.5px !important;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .wb-f-lo,
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .wb-f-hi {
+  font-size: 13.5px !important;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .wb-thermal {
+  min-width: 44px;
+}
+body[data-os-orientation="landscape"] .os-frame .os-display .lego-widget-board .wb-timeline .widget-agenda {
+  grid-template-columns: 64px minmax(0, 1fr) auto !important;
+  gap: 10px !important;
+}
 .board-editor { display: grid; gap: 12px; }
 .board-editor section { display: grid; gap: 6px; }
 .board-editor h3 { margin: 0; font-size: 15px; }

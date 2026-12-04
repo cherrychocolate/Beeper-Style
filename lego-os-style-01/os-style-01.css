@@ -417,10 +417,31 @@ body[data-os-scene] .os-frame .os-display #modal.device-dialog[open] {
   font-weight: 600;
 }
 
+/* Widget Board Spatial Focus Ring — high specificity so every widget card visibly shows focus when moving with D-pad */
+.os-frame .os-display .lego-widget-board .board-slot {
+  overflow: visible;
+}
+.os-frame .os-display .lego-widget-board .board-slot > :is(.sv-widget, .lego-a2ui, .budget-widget, .board-pending):is(.device-focus, :focus-visible) {
+  position: relative;
+  z-index: 8;
+  transform: scale(1.018);
+  border-color: #ffffff !important;
+  outline: 0 !important;
+  box-shadow:
+    0 0 0 3px #ffffff,
+    0 0 0 7px rgba(125, 211, 252, 0.34),
+    0 14px 36px rgba(125, 211, 252, 0.28) !important;
+}
+.os-frame .os-display .lego-widget-board .board-head button:is(.device-focus, :focus-visible) {
+  border-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.36) !important;
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 18px rgba(125, 211, 252, 0.42) !important;
+}
+
 /* Unified Focus Halo (Clean Specular Ring — Zero Neon Slop) */
 .os-frame .os-display :is(.device-focus, :focus-visible):not(.os-app-orb, .weather-forecast) {
   outline: 0 !important;
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.94), 0 0 24px rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 0 0 2.5px rgba(255, 255, 255, 0.96), 0 0 22px rgba(125, 211, 252, 0.34) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
