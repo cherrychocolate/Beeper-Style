@@ -1,0 +1,280 @@
+/* Lego OS Style 01: Atmosphere Optical System Specification
+   - Zero opaque black (#000) backgrounds inside the optical glasses viewport
+   - Strict concentric corner-radius system (outer 32px, orbital rim 6px -> inner 26px, nested 18px, pills full)
+   - Diana Larussa 27774887 atmospheric sky + Algirdas 25236836 celestial arc + Missing U media + pure frosted neutral glass */
+
+.os-frame {
+  --s1-font: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+  --s1-r-outer: 32px;
+  --s1-r-orbital-in: 26px;
+  --s1-r-inner: 18px;
+  --s1-r-pill: 9999px;
+  --s1-glass: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(164, 186, 224, 0.22) 100%);
+  --s1-glass-hi: linear-gradient(155deg, rgba(255, 255, 255, 0.36) 0%, rgba(206, 222, 248, 0.28) 100%);
+  --s1-glass-twilight: linear-gradient(160deg, rgba(64, 86, 132, 0.72) 0%, rgba(88, 112, 162, 0.62) 100%);
+  --s1-rim: 1px solid rgba(255, 255, 255, 0.40);
+  --s1-specular: inset 0 1px 0 rgba(255, 255, 255, 0.58), inset 0 -1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(26, 38, 66, 0.20);
+  --s1-blur: blur(28px) saturate(148%);
+  --s1-halo: 0 1px 12px rgba(18, 28, 52, 0.44);
+  --optic-surface: rgba(255, 255, 255, 0.24);
+  --optic-tray: rgba(255, 255, 255, 0.26);
+  --optic-control: rgba(255, 255, 255, 0.22);
+  --optic-focus: rgba(255, 255, 255, 0.38);
+  --optic-text: #ffffff;
+  --optic-muted: rgba(255, 255, 255, 0.78);
+  --optic-halo: var(--s1-halo);
+  font-family: var(--s1-font);
+}
+
+/* ZERO BLACK BACKGROUND inside the optical glasses viewport (atmospheric twilight optical see-through default) */
+body:not([data-os-scene]) .os-frame .os-display,
+body:not([data-os-scene]) .os-frame .os-display.sv-screen,
+body:not([data-os-scene]) .os-frame .os-display > .lego-home {
+  background:
+    radial-gradient(ellipse 92% 55% at 72% 16%, rgba(255, 208, 178, 0.76), transparent 62%),
+    radial-gradient(ellipse 84% 58% at 18% 22%, rgba(148, 180, 226, 0.82), transparent 66%),
+    radial-gradient(ellipse 96% 44% at 50% 88%, rgba(176, 134, 110, 0.90), transparent 72%),
+    linear-gradient(180deg, #7a96be 0%, #a9bdd8 34%, #dfbdae 62%, #ab846f 86%, #7d6255 100%) !important;
+  color: #ffffff;
+}
+
+/* Unified Optical System Status Bar */
+.os-frame .os-display .os-status {
+  background: transparent !important;
+  border: 0 !important;
+  color: #ffffff !important;
+  text-shadow: var(--s1-halo);
+  font-variant-numeric: tabular-nums;
+}
+.os-frame .os-display .os-status button {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  border-radius: var(--s1-r-pill) !important;
+  backdrop-filter: blur(18px);
+  color: #ffffff !important;
+}
+
+/* Unified Atmospheric Sky Gradients (Diana Larussa + Algirdas) */
+.os-frame .os-display .s1-sky[data-mood="day"],
+.os-frame .os-display .lego-widget-board .board-slot > .s1-sky[data-mood="day"] {
+  background: linear-gradient(174deg, rgba(94, 178, 248, 0.92) 0%, rgba(46, 144, 242, 0.94) 55%, rgba(28, 114, 232, 0.96) 100%) !important;
+}
+.os-frame .os-display .s1-sky[data-mood="evening"],
+.os-frame .os-display .lego-widget-board .board-slot > .s1-sky[data-mood="evening"] {
+  background: linear-gradient(174deg, rgba(102, 108, 144, 0.90) 0%, rgba(168, 128, 126, 0.90) 38%, rgba(232, 146, 84, 0.94) 72%, rgba(246, 144, 58, 0.96) 100%) !important;
+}
+.os-frame .os-display .s1-sky[data-mood="night"],
+.os-frame .os-display .lego-widget-board .board-slot > .s1-sky[data-mood="night"] {
+  background: linear-gradient(174deg, rgba(46, 62, 100, 0.84) 0%, rgba(62, 80, 122, 0.80) 56%, rgba(82, 102, 148, 0.78) 100%) !important;
+}
+.os-frame .os-display .s1-sky[data-mood="storm"],
+.os-frame .os-display .lego-widget-board .board-slot > .s1-sky[data-mood="storm"] {
+  background: linear-gradient(174deg, rgba(64, 82, 118, 0.92) 0%, rgba(44, 62, 102, 0.92) 54%, rgba(34, 50, 88, 0.94) 100%) !important;
+}
+.s1-cloud-mist {
+  position: absolute;
+  right: -18px;
+  top: -22px;
+  width: 220px;
+  height: 120px;
+  pointer-events: none;
+  background: radial-gradient(ellipse 68% 58% at 52% 48%, rgba(255, 255, 255, 0.44), rgba(226, 236, 252, 0.16) 56%, transparent 76%);
+  filter: blur(14px);
+  animation: s1-cloud-drift 10s ease-in-out infinite;
+}
+@keyframes s1-cloud-drift {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(14px); }
+}
+
+/* Algirdas Orbital Arc SVG & Wave Bars */
+.s1-orbital-svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 132px;
+  pointer-events: none;
+  z-index: 0;
+}
+.s1-wave-bars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+}
+.s1-wave-bars i {
+  display: block;
+  width: 2px;
+  border-radius: 99px;
+  background: #ffffff;
+  opacity: 0.9;
+  animation: s1-wave 1.1s ease-in-out infinite;
+}
+@keyframes s1-wave {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+/* Unified System Spaces (Control Center, News, Video, Notifications, Handoffs, Overlays, Modals) */
+.os-frame .os-display :is(
+  .control-adjuster,
+  .control-switches button,
+  .control-media,
+  .sv-post,
+  .sv-post-excerpt,
+  .stream-detail,
+  .stream-comments,
+  .sv-course,
+  .sv-task,
+  .sv-hero,
+  .handoff-card,
+  .handoff-option,
+  .os-overlay > section,
+  .lego-budget .budget-glass,
+  .lego-a2ui
+) {
+  background: var(--s1-glass) !important;
+  border: var(--s1-rim) !important;
+  border-radius: var(--s1-r-outer) !important;
+  box-shadow: var(--s1-specular) !important;
+  backdrop-filter: var(--s1-blur) !important;
+  color: #ffffff !important;
+  text-shadow: var(--s1-halo);
+}
+.os-frame .os-display .sv-post-open {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--s1-r-outer) !important;
+}
+.os-frame .os-display .sv-media-frame,
+.os-frame .os-display .sv-post figure {
+  border-radius: var(--s1-r-inner) !important;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+.os-frame .os-display .s1-play-pill svg,
+.os-frame .os-display .s1-play-pill polygon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+.os-frame .os-display .news-channel-bar button,
+.os-frame .os-display .news-detail-top button,
+.os-frame .os-display .sv-post-actions button,
+.os-frame .os-display .sv-post-actions a,
+.os-frame .os-display .sv-shortcuts button {
+  background: rgba(255, 255, 255, 0.22) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  border-radius: var(--s1-r-pill) !important;
+  backdrop-filter: blur(18px);
+  color: #ffffff !important;
+}
+.os-frame .os-display .news-channel-bar button[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.88) !important;
+  color: #182238 !important;
+  text-shadow: none !important;
+}
+
+/* Home Screen Mini Weather Card (Style 01 Atmospheric Sky Pill — Zero Black!) */
+.os-frame .os-display .lego-home .lego-home-clock time {
+  font-weight: 360 !important;
+  letter-spacing: -0.04em !important;
+  text-shadow: 0 4px 20px rgba(24, 34, 58, 0.26);
+}
+.os-frame .os-display .lego-home .lego-home-clock > span {
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-shadow: var(--s1-halo);
+}
+.os-frame .os-display .lego-home .lego-home-tray {
+  height: 120px;
+  gap: 12px;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  padding: 16px 20px !important;
+  border-radius: 28px !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow: var(--s1-specular) !important;
+  backdrop-filter: var(--s1-blur);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  overflow: hidden;
+  color: #ffffff !important;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget:not(.s1-sky) {
+  background: var(--s1-glass) !important;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget::before {
+  display: none !important;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget .mini-meta {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget .mini-meta b {
+  font-size: 21px !important;
+  font-weight: 560;
+  line-height: 1.15;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget .mini-meta .mini-pill {
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+.os-frame .os-display .lego-home .lego-home-tray .lego-mini-widget > strong {
+  position: relative;
+  z-index: 2;
+  font-size: 52px !important;
+  font-weight: 360;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Style 01 Frosted Twilight Modal (Zero Harsh Black!) */
+.os-frame .os-display #modal.device-dialog[open],
+body[data-os-scene] .os-frame .os-display #modal.device-dialog[open] {
+  background: linear-gradient(155deg, rgba(58, 76, 114, 0.88), rgba(44, 58, 92, 0.90)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  border-radius: var(--s1-r-outer) !important;
+  box-shadow: 0 28px 64px rgba(20, 30, 54, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+  backdrop-filter: blur(34px) saturate(150%) !important;
+  color: #ffffff !important;
+}
+.os-frame .os-display #modal .dialoghead {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16) !important;
+}
+.os-frame .os-display #modal input {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  border-radius: 14px !important;
+  color: #ffffff !important;
+}
+.os-frame .os-display #modal button {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: var(--s1-r-pill) !important;
+  color: #ffffff !important;
+}
+
+/* Unified Focus Halo (Clean Specular Ring — Zero Neon Slop) */
+.os-frame .os-display :is(.device-focus, :focus-visible):not(.os-app-orb, .weather-forecast) {
+  outline: 0 !important;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.94), 0 0 24px rgba(255, 255, 255, 0.34) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s1-cloud-mist, .s1-wave-bars i { animation: none !important; }
+}
