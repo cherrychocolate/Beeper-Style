@@ -84,8 +84,8 @@
     if (!current) return orbs[0]?.id || null;
     const idx = Number(current.el.dataset.gridIndex);
     const count = orbs.length;
-    // Both orientations wrap into rows and scroll vertically: 5 cols (2 visible rows) in 800x600, 3 cols in 600x800.
-    const cols = isLandscape() ? 5 : 3;
+    // Max 12 icons per screen, wraps to new rows and scrolls vertically: 4 cols x 3 rows (800x600), 3 cols x 4 rows (600x800).
+    const cols = isLandscape() ? 4 : 3;
     let targetIdx = -1;
     if (direction === 'left') targetIdx = idx % cols > 0 ? idx - 1 : -1;
     else if (direction === 'right') targetIdx = idx % cols < cols - 1 && idx + 1 < count ? idx + 1 : -1;
