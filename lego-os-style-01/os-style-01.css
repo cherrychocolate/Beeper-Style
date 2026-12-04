@@ -284,47 +284,40 @@ body[data-os-scene] .os-frame .os-display #modal.device-dialog[open] {
   width: 100%;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  padding: 12px 10px 24px;
-}
-.os-frame .os-display .os-app-launcher[data-layout="portrait"] {
-  align-items: flex-start;
-  padding: 20px 8px 28px;
+  padding: 14px 8px 20px;
 }
 .os-frame .os-display .os-app-grid-xr {
   width: 100%;
+  height: 100%;
   max-height: 100%;
   box-sizing: border-box;
   display: grid;
+  overflow-y: auto;
+  overflow-x: hidden;
   scrollbar-width: none;
 }
 .os-frame .os-display .os-app-grid-xr::-webkit-scrollbar {
   display: none;
 }
 
-/* Portrait 600x800: 3 clean vertical columns */
+/* Portrait 600x800: 3 columns, wraps to new rows, scrolls vertically */
 .os-frame .os-display .os-app-launcher[data-layout="portrait"] .os-app-grid-xr {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: max-content;
   gap: 22px 14px;
-  padding: 10px 8px 28px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  align-content: start;
+  padding: 12px 8px 32px;
+  align-content: safe center;
 }
 
-/* Landscape 800x600: 2 clean horizontal rows (Google Android XR 2x5 optical deck) */
+/* Landscape 800x600: 5 columns (2 rows per screen), wraps to new rows, scrolls vertically */
 .os-frame .os-display .os-app-launcher[data-layout="landscape"] .os-app-grid-xr {
-  grid-template-rows: repeat(2, max-content);
-  grid-auto-flow: column;
-  grid-auto-columns: 136px;
-  gap: 24px 12px;
-  padding: 16px 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  justify-content: safe center;
-  align-content: center;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  gap: 24px 10px;
+  padding: 20px 8px 32px;
+  align-content: safe center;
 }
 
 /* Individual Glimmer App Tile (overrides legacy absolute honeycomb rules) */

@@ -70,12 +70,11 @@
     button.setAttribute('data-centered', '');
     const scroller = field.querySelector('.os-app-grid-xr');
     if (!scroller) return;
-    const landscape = isLandscape();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     button.scrollIntoView({
       behavior: animate && !reduced ? 'smooth' : 'auto',
-      block: landscape ? 'nearest' : 'nearest',
-      inline: landscape ? 'center' : 'nearest'
+      block: 'nearest',
+      inline: 'nearest'
     });
   }
 
@@ -85,20 +84,13 @@
     if (!current) return orbs[0]?.id || null;
     const idx = Number(current.el.dataset.gridIndex);
     const count = orbs.length;
+    // Both orientations wrap into rows and scroll vertically: 5 cols (2 visible rows) in 800x600, 3 cols in 600x800.
+    const cols = isLandscape() ? 5 : 3;
     let targetIdx = -1;
-    if (isLandscape()) {
-      // 800x600: 2 horizontal rows, column-major (col 0 = [0,1], col 1 = [2,3], ...)
-      if (direction === 'up') targetIdx = idx % 2 === 1 ? idx - 1 : -1;
-      else if (direction === 'down') targetIdx = idx % 2 === 0 && idx + 1 < count ? idx + 1 : -1;
-      else if (direction === 'left') targetIdx = idx - 2 >= 0 ? idx - 2 : -1;
-      else if (direction === 'right') targetIdx = idx + 2 < count ? idx + 2 : (idx % 2 === 1 && idx + 1 < count ? idx + 1 : -1);
-    } else {
-      // 600x800: 3 vertical columns, row-major (row 0 = [0,1,2], row 1 = [3,4,5], ...)
-      if (direction === 'left') targetIdx = idx % 3 > 0 ? idx - 1 : -1;
-      else if (direction === 'right') targetIdx = idx % 3 < 2 && idx + 1 < count ? idx + 1 : -1;
-      else if (direction === 'up') targetIdx = idx - 3 >= 0 ? idx - 3 : -1;
-      else if (direction === 'down') targetIdx = idx + 3 < count ? idx + 3 : -1;
-    }
+    if (direction === 'left') targetIdx = idx % cols > 0 ? idx - 1 : -1;
+    else if (direction === 'right') targetIdx = idx % cols < cols - 1 && idx + 1 < count ? idx + 1 : -1;
+    else if (direction === 'up') targetIdx = idx - cols >= 0 ? idx - cols : -1;
+    else if (direction === 'down') targetIdx = idx + cols < count ? idx + cols : -1;
     if (targetIdx < 0 || targetIdx >= count) return null;
     return orbs.find(item => Number(item.el.dataset.gridIndex) === targetIdx)?.id || null;
   }
