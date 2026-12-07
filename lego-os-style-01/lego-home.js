@@ -29,10 +29,12 @@
   thinking:'正在处理',responding:'正在回答',synthesizing:'正在生成语音',speaking:'正在播报',answer:'',error:'暂时未完成'};
  function conversation(){
   const v=osVoiceState;
+  const hasAnswer=Boolean(v.answer&&v.answer.trim());
+  const showInput=Boolean(v.transcript&&v.transcript.trim()&&!hasAnswer&&!v.error);
   return `<div class="kai-conversation" aria-label="当前对话内容">
-    <div class="kai-bubble kai-user" data-turn="input" ${v.transcript&&!v.answer&&!v.error?'':'hidden'}>${esc(v.transcript)}</div>
-    <div class="kai-bubble kai-assistant lego-voice-answer" data-turn="reply" role="status" ${v.answer&&!v.error?'':'hidden'}>${esc(v.answer)}</div>
-    ${v.error?`<p class="kai-bubble kai-assistant" role="status">${esc(v.error)}</p>`:''}
+    <div class="kai-bubble kai-user" data-turn="input" ${showInput?'':'hidden'}>${esc(v.transcript||'')}</div>
+    <div class="kai-bubble kai-assistant lego-voice-answer" data-turn="reply" data-kai-text tabindex="0" ${hasAnswer&&!v.error?'data-focus-default':''} role="status" ${hasAnswer&&!v.error?'':'hidden'}>${esc(v.answer||'')}</div>
+    ${v.error?`<p class="kai-bubble kai-assistant kai-error" data-kai-text tabindex="0" data-focus-default role="status">${esc(v.error)}</p>`:''}
   </div>`;
  }
  function panel(){return `<section class="lego-voice-panel kai-hud" role="dialog" aria-label="Lego 个人助手">
@@ -40,8 +42,8 @@
    <div class="kai-content">${conversation()}${window.PersonalAgent?.fragment()||''}</div>
  </section>`;}
  function scrollVoice(){
-  const stream=$('.kai-conversation');
-  if(stream)stream.scrollTop=stream.scrollHeight;
+  // Never auto-scroll upward away from the start of an AI answer; preserve only the user's own scroll position.
+  window.KaiFocus?.restoreScroll();
  }
  function voiceActivity(){
   return osVoiceState.busy||osVoiceState.synthesizing?'正在处理':newOutcome?'有新回复':'';
@@ -105,6 +107,7 @@
  osHome=function(){closeVoice(false);originalHome()};
  const originalRender=renderOS;
  renderOS=function(){
+  window.KaiFocus?.saveScroll();
   const input=$('#lego-voice-input'),focused=input&&document.activeElement===input;
   const requestedMode=input?.form?.dataset.mode;
   if(osData)voiceStyle=osData.settings.homeVoiceAvatar||'kai';
@@ -114,6 +117,8 @@
   const frame=$('.os-frame');
   if(!frame)return;
   frame.insertAdjacentHTML('beforeend',layer());
+  const kaiScroller=$('.kai-hud .kai-content');
+  if(kaiScroller)kaiScroller.addEventListener('scroll',()=>window.KaiFocus?.saveScroll(),{passive:true});
   window.LegoMessages?.mount(frame);
   frame.dataset.homePage=String(osPage==='home');
   $('.os-display')?.classList.toggle('lego-home-display',osPage==='home');
@@ -123,7 +128,7 @@
   const form=$('#lego-voice-form'),field=$('#lego-voice-input');
   if(form&&field){
    const reply=form.dataset.mode==='message';
-   field.oninput=()=>{if(reply)replyDraft=field.value;else{voiceDraft=field.value;typing=!!voiceDraft;updateFeedback()}};
+   field.oninput=()=>{if(reply)replyDraft=field.value;else{voiceDraft=field.value;typing=!!voiceDraft;window.PersonalAgent?.syncLiveInput?.(voiceDraft);updateFeedback()}};
    form.onsubmit=e=>{
     e.preventDefault();
     const text=field.value.trim();

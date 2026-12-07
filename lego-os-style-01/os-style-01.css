@@ -438,6 +438,417 @@ body[data-os-scene] .os-frame .os-display #modal.device-dialog[open] {
   box-shadow: 0 0 0 2.5px #ffffff, 0 0 18px rgba(125, 211, 252, 0.42) !important;
 }
 
+/* Style 01 Kai Voice HUD + Full-Height Answer Area + Zero-Blank A2UI Cards */
+body:not([data-os-scene]) .os-frame:has(.kai-hud) .os-display {
+  background: #000000 !important;
+}
+body[data-os-scene] .os-frame:has(.kai-hud) .os-display {
+  background: transparent !important;
+}
+.os-frame .lego-system-layer .kai-hud,
+body[data-os-scene] .os-frame .lego-system-layer .kai-hud,
+.os-frame .lego-system-layer .lego-voice-panel:has(.agent-service) {
+  position: absolute !important;
+  inset: 14px 18px 16px 18px !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  display: grid !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  gap: 12px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-awake {
+  --bevel: 3px;
+  width: 144px !important;
+  height: 144px !important;
+  border-radius: 34px !important;
+  justify-self: center;
+  align-self: start;
+}
+body[data-os-orientation="landscape"] .os-frame .lego-system-layer .kai-hud .kai-awake {
+  width: 108px !important;
+  height: 108px !important;
+  border-radius: 26px !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-awake .kai-motion-stage {
+  inset: 10px !important;
+}
+
+/* Full remaining vertical height below Kai pet belongs to answers + A2UI cards */
+.os-frame .lego-system-layer .kai-hud .kai-content {
+  align-self: stretch !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  padding: 4px 6px 20px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none;
+}
+.os-frame .lego-system-layer .kai-hud .kai-content::-webkit-scrollbar {
+  display: none;
+}
+.os-frame .lego-system-layer .kai-hud .kai-conversation {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  flex: none !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-conversation:empty,
+.os-frame .lego-system-layer .kai-hud .kai-bubble[hidden] {
+  display: none !important;
+}
+
+/* Centered User ASR / Input Bubble (disappears instantly when AI emits first character) */
+.os-frame .lego-system-layer .kai-hud .kai-bubble.kai-user {
+  align-self: center !important;
+  margin: 14px auto 4px !important;
+  width: fit-content !important;
+  max-width: 92% !important;
+  padding: 12px 22px !important;
+  border-radius: 24px !important;
+  text-align: center !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.24) 0%, rgba(188, 208, 246, 0.16) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.38) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.54), 0 14px 32px rgba(0, 0, 0, 0.32) !important;
+  backdrop-filter: var(--s1-blur) !important;
+  color: #ffffff !important;
+  font: 500 22px/1.42 var(--s1-font) !important;
+}
+
+/* AI Answer Panel — full width, auto height, starts cleanly at top, zero auto-scroll */
+.os-frame .lego-system-layer .kai-hud .kai-bubble.kai-assistant {
+  align-self: stretch !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 15px 18px !important;
+  border-radius: 26px !important;
+  text-align: left !important;
+  background: var(--s1-glass) !important;
+  border: var(--s1-rim) !important;
+  box-shadow: var(--s1-specular) !important;
+  backdrop-filter: var(--s1-blur) !important;
+  color: #ffffff !important;
+  text-shadow: var(--s1-halo);
+  font: 460 21px/1.55 var(--s1-font) !important;
+}
+body[data-os-orientation="landscape"] .os-frame .lego-system-layer .kai-hud .kai-bubble.kai-assistant {
+  font-size: 19px !important;
+  line-height: 1.52 !important;
+  padding: 13px 16px !important;
+}
+
+/* Tool & Notice Pills — compact, zero reserved blank height */
+.os-frame .lego-system-layer .kai-hud .agent-tools {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center;
+  gap: 6px !important;
+  max-height: none !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.os-frame .lego-system-layer .kai-hud .agent-tools small {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 13.5px !important;
+  line-height: 1.3;
+}
+.os-frame .lego-system-layer .kai-hud .agent-notice {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 6px 14px !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Style 01 A2UI Cards — strictly content-hugging auto height, zero reserved blank space */
+.os-frame .lego-system-layer .kai-hud :is(.kai-a2ui-card, .agent-service, .agent-video-list, .agent-handoff, .lego-a2ui, .budget-agent) {
+  position: relative;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  flex: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 15px 17px !important;
+  border-radius: 28px !important;
+  border: var(--s1-rim) !important;
+  background: var(--s1-glass) !important;
+  box-shadow: var(--s1-specular) !important;
+  backdrop-filter: var(--s1-blur) !important;
+  color: #ffffff !important;
+  text-shadow: var(--s1-halo);
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  overflow: hidden !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-a2ui-weather.s1-sky[data-mood="day"] {
+  background: linear-gradient(174deg, rgba(94, 178, 248, 0.92) 0%, rgba(46, 144, 242, 0.94) 55%, rgba(28, 114, 232, 0.96) 100%) !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-a2ui-weather.s1-sky[data-mood="evening"] {
+  background: linear-gradient(174deg, rgba(102, 108, 144, 0.90) 0%, rgba(168, 128, 126, 0.90) 38%, rgba(232, 146, 84, 0.94) 72%, rgba(246, 144, 58, 0.96) 100%) !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-a2ui-weather.s1-sky[data-mood="night"] {
+  background: linear-gradient(174deg, rgba(46, 62, 100, 0.86) 0%, rgba(62, 80, 122, 0.82) 56%, rgba(82, 102, 148, 0.80) 100%) !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-a2ui-weather.s1-sky[data-mood="storm"] {
+  background: linear-gradient(174deg, rgba(64, 82, 118, 0.92) 0%, rgba(44, 62, 102, 0.92) 54%, rgba(34, 50, 88, 0.94) 100%) !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-head {
+  position: relative;
+  z-index: 2;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-head b {
+  display: block;
+  font-size: 18px !important;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-head small {
+  display: block;
+  font-size: 13px !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-head-btns {
+  display: inline-flex;
+  gap: 6px;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-pill {
+  min-height: 34px !important;
+  padding: 5px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.34) !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+  color: #ffffff !important;
+  font-size: 13.5px !important;
+  font-weight: 560;
+  white-space: nowrap;
+}
+.os-frame .lego-system-layer .kai-hud .kai-weather-hero {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.os-frame .lego-system-layer .kai-hud .kai-weather-temp {
+  font-size: 52px !important;
+  font-weight: 380;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.os-frame .lego-system-layer .kai-hud .kai-weather-temp sup {
+  font-size: 20px;
+  opacity: 0.85;
+  margin-left: 2px;
+}
+.os-frame .lego-system-layer .kai-hud .kai-weather-meta {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+  font-size: 13.5px !important;
+  color: rgba(255, 255, 255, 0.88);
+}
+.os-frame .lego-system-layer .kai-hud .kai-weather-days,
+.os-frame .lego-system-layer .kai-hud .kai-cal-list,
+.os-frame .lego-system-layer .kai-hud .kai-ds-list,
+.os-frame .lego-system-layer .kai-hud .kai-news-list,
+.os-frame .lego-system-layer .kai-hud .kai-video-items {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.os-frame .lego-system-layer .kai-hud .kai-weather-day,
+.os-frame .lego-system-layer .kai-hud .kai-ds-row,
+.os-frame .lego-system-layer .kai-hud .kai-cal-task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 14px !important;
+}
+.os-frame .lego-system-layer .kai-hud .kai-cal-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.os-frame .lego-system-layer .kai-hud .kai-cal-time b {
+  display: block;
+  font-size: 15px !important;
+  font-variant-numeric: tabular-nums;
+}
+.os-frame .lego-system-layer .kai-hud .kai-cal-time small,
+.os-frame .lego-system-layer .kai-hud .kai-cal-info small {
+  display: block;
+  font-size: 12.5px !important;
+  opacity: 0.78;
+}
+.os-frame .lego-system-layer .kai-hud .kai-cal-info strong {
+  display: block;
+  font-size: 15.5px !important;
+  font-weight: 580;
+}
+.os-frame .lego-system-layer .kai-hud .kai-cal-tasks {
+  display: grid;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.os-frame .lego-system-layer .kai-hud .kai-cal-tasks > small {
+  font-size: 12.5px !important;
+  opacity: 0.76;
+}
+.os-frame .lego-system-layer .kai-hud .kai-news-row {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  display: grid;
+  gap: 3px;
+}
+.os-frame .lego-system-layer .kai-hud .kai-news-row small {
+  font-size: 12px !important;
+  opacity: 0.76;
+}
+.os-frame .lego-system-layer .kai-hud .kai-news-row strong {
+  font-size: 15.5px !important;
+  font-weight: 560;
+  line-height: 1.32;
+}
+.os-frame .lego-system-layer .kai-hud .kai-video-row {
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 7px 9px !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.os-frame .lego-system-layer .kai-hud .kai-video-row img,
+.os-frame .lego-system-layer .kai-hud .kai-thumb-empty {
+  width: 88px !important;
+  height: 50px !important;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 11px !important;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+}
+.os-frame .lego-system-layer .kai-hud .kai-video-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.os-frame .lego-system-layer .kai-hud .kai-video-meta strong {
+  font-size: 15px !important;
+  font-weight: 560;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.os-frame .lego-system-layer .kai-hud .kai-video-meta small {
+  font-size: 12.5px !important;
+  opacity: 0.76;
+}
+.os-frame .lego-system-layer .kai-hud .kai-card-empty {
+  margin: 0;
+  font-size: 14.5px !important;
+  opacity: 0.78;
+}
+.os-frame .lego-system-layer .kai-hud .agent-service-body {
+  height: auto !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+
+/* Kai Smart Focus Halos (Text / Static Cards / Interactive Buttons) */
+.os-frame .lego-system-layer .kai-hud .kai-bubble.kai-assistant:is(.device-focus, :focus-visible) {
+  outline: 0 !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.84), 0 0 20px rgba(125, 211, 252, 0.28) !important;
+}
+.os-frame .lego-system-layer .kai-hud [data-kai-card="static"]:is(.device-focus, :focus-visible) {
+  outline: 0 !important;
+  border-color: #ffffff !important;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 24px rgba(125, 211, 252, 0.36) !important;
+}
+.os-frame .lego-system-layer .kai-hud :is(button, a, input):is(.device-focus, :focus-visible) {
+  outline: 0 !important;
+  border-color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.28) !important;
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 18px rgba(125, 211, 252, 0.42) !important;
+}
+
 /* Unified Focus Halo (Clean Specular Ring — Zero Neon Slop) */
 .os-frame .os-display :is(.device-focus, :focus-visible):not(.os-app-orb, .weather-forecast) {
   outline: 0 !important;
