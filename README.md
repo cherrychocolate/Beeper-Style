@@ -1,5 +1,6 @@
 # Beeper Style · Smart Glasses Spatial UI Lab & Lego OS Style 01 System
 
+> **在线体验（GitHub Pages）**：https://cherrychocolate.github.io/Beeper-Style/  
 > 面向光学智能眼镜（光波导 / Birdbath）的 **7 套空间视觉风格实验室** 与 **Lego OS Style 01（天幕轨迹）实机系统规范**。  
 > 基于 **React 19 + Vite 6 + Framer Motion (`motion/react`) + Tailwind CSS v4 + Lucide + 60fps HTML5 Canvas** 构建。
 
